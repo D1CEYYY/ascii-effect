@@ -1,0 +1,93 @@
+/* ==========================================================
+   style.css: внешний вид. Сам эффект рисует js/effect.js
+   ========================================================== */
+
+:root {
+  --bg: #05070a;
+  --panel: #0f1724;
+  --field: #20314a;
+  --border: #2c3d55;
+  --text: #f2f4f7;
+  --muted: #9aa7b8;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 system-ui, sans-serif;
+}
+
+/* ---------- Анимация ---------- */
+.stage { display: grid; grid-template-rows: 1fr auto auto; gap: 14px; justify-items: center; min-width: 0; min-height: 0; padding: 24px; }
+.stage__canvas { align-self: center; max-width: 100%; max-height: calc(100vh - 160px); }
+
+.drop {
+  width: min(100%, 640px);
+  padding: 16px 20px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+}
+.drop b { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.drop:hover, .drop:focus-within, .stage--over .drop { border-color: var(--text); }
+.stage--over { background: var(--panel); }
+.message { min-height: 1.4em; color: #ffb4ab; text-align: center; }
+
+/* ---------- Настройки ---------- */
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 15px;
+  padding: 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+}
+.panel__title { font-size: 20px; }
+.row output { float: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row input[type="range"], .row input[type="text"], .row select { display: block; width: 100%; margin-top: 8px; accent-color: var(--text); }
+.row select { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+.row input[type="text"] { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: 14px monospace; }
+.row--line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row--line input { flex-shrink: 0; width: 44px; height: 28px; accent-color: var(--text); }
+.row--line input[type="checkbox"] { width: 20px; height: 20px; }
+
+.panel__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.panel__buttons .wide { grid-column: 1 / -1; }
+.panel__buttons button { height: 44px; border: 0; border-radius: 8px; background: var(--field); color: var(--text); font: 600 15px system-ui, sans-serif; cursor: pointer; }
+.panel__buttons button:disabled { opacity: .4; cursor: default; }
+.panel__buttons button:not(:disabled):hover { filter: brightness(1.2); }
+.panel__buttons .main { background: var(--text); color: var(--bg); }
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Переключатели эффектов ---------- */
+.switches { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.switches legend { padding: 0 6px; font-weight: 600; }
+.switches label { display: flex; align-items: center; gap: 10px; min-height: 30px; cursor: pointer; }
+.switches input { width: 18px; height: 18px; accent-color: var(--text); }
+
+/* ---------- Музыка ---------- */
+.music { display: flex; gap: 10px; }
+.music__add { flex: 1; min-width: 0; padding: 12px; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--field); font-weight: 600; text-align: center; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.music__add:hover { filter: brightness(1.2); }
+.music__add:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+.music button { padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.music__settings { display: grid; gap: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 800px) {
+  body { display: block; height: auto; }
+  .stage { padding: 16px; }
+  .stage__canvas { max-height: 65vh; }
+  .panel { border-left: 0; border-top: 1px solid var(--border); }
+}

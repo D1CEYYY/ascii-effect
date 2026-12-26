@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCII-анимация</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Анимация ===== -->
+  <main class="stage" data-stage>
+    <canvas class="stage__canvas" data-canvas></canvas>
+
+    <label class="drop">
+      <b>Выберите картинку</b> или перетащите сюда картинку или музыку
+      <input class="visually-hidden" type="file" accept="image/*" data-file>
+    </label>
+    <p class="message" role="status" data-message>Программа не запустилась. Откройте её в Chrome и включите в его настройках аппаратное ускорение</p>
+  </main>
+
+  <!-- ===== Настройки =====
+       name у поля совпадает с названием настройки в js/app.js -->
+  <form class="panel" data-panel>
+    <h1 class="panel__title">ASCII-анимация</h1>
+
+    <!-- ===== Музыка ===== -->
+    <section class="music">
+      <label class="music__add">
+        <span data-music-name>+ Добавить музыку</span>
+        <input class="visually-hidden" type="file" accept="audio/*" data-music-file>
+      </label>
+      <button type="button" data-music-remove hidden>Убрать</button>
+    </section>
+    <div class="music__settings" data-with-music hidden>
+      <label class="row">Начало трека, секунда <output></output>
+        <input type="range" name="from" min="0" max="60" step="0.1" value="0">
+      </label>
+      <label class="row">Длина ролика, секунд <output></output>
+        <input type="range" name="clip" min="6" max="60" step="1" value="15">
+      </label>
+      <label class="row">Реакция на музыку <output></output>
+        <input type="range" name="react" min="0" max="1.5" step="0.05" value="1">
+      </label>
+      <label class="row">Сколько битов взрывают, % <output></output>
+        <input type="range" name="share" min="0" max="100" step="5" value="40">
+      </label>
+    </div>
+
+    <!-- ===== Переключатели: снимите галочку, и эффекта нет ===== -->
+    <fieldset class="switches">
+      <legend>Эффекты: снимите лишние</legend>
+        <label><input type="checkbox" name="blastWave" checked> Ударная волна</label>
+        <label><input type="checkbox" name="blastTwist" checked> Скручивание</label>
+        <label><input type="checkbox" name="blastSlice" checked> Разрез на полосы</label>
+        <label><input type="checkbox" name="blastCamera" checked> Вылет в камеру</label>
+        <label><input type="checkbox" name="cloud" checked> Облако в тихих местах</label>
+        <label><input type="checkbox" name="stretch" checked> Растягивание под звук</label>
+        <label><input type="checkbox" name="signs" checked> Жёлтые и синие знаки</label>
+        <label><input type="checkbox" name="shake" checked> Тряска и сдвиг цветов</label>
+    </fieldset>
+
+    <label class="row">Формат видео
+      <select name="format">
+        <option value="reels">9:16, Reels и TikTok</option>
+        <option value="post">4:5, пост</option>
+        <option value="square">1:1, квадрат</option>
+        <option value="wide">16:9, YouTube</option>
+      </select>
+    </label>
+    <label class="row">Как собирается картинка
+      <select name="motion">
+        <option value="vortex">Вихрь: галактика закручивается</option>
+        <option value="rain">Дождь: падает сверху</option>
+        <option value="burst">Взрыв: летит из центра</option>
+        <option value="wind">Ветер: прилетает сбоку</option>
+      </select>
+    </label>
+    <label class="row" data-without-music>Показ картинки, секунд <output></output>
+      <input type="range" name="hold" min="1" max="10" step="0.5" value="6">
+    </label>
+    <label class="row">Сила взрыва <output></output>
+      <input type="range" name="force" min="0" max="1" step="0.05" value="0.6">
+    </label>
+    <label class="row">Объём 3D <output></output>
+      <input type="range" name="depth" min="0" max="1" step="0.05" value="0.5">
+    </label>
+    <label class="row">Шлейф <output></output>
+      <input type="range" name="trail" min="0" max="0.9" step="0.05" value="0.4">
+    </label>
+    <label class="row">Волна <output></output>
+      <input type="range" name="wave" min="0" max="1" step="0.05" value="0.35">
+    </label>
+    <label class="row">Мерцание символов <output></output>
+      <input type="range" name="flicker" min="0" max="1" step="0.05" value="0.4">
+    </label>
+    <label class="row">Количество символов, % <output></output>
+      <input type="range" name="amount" min="5" max="100" step="5" value="100">
+    </label>
+    <label class="row">Размер символов <output></output>
+      <input type="range" name="cell" min="6" max="28" step="1" value="10">
+    </label>
+    <label class="row">Цветные знаки <output></output>
+      <input type="range" name="accents" min="0" max="1" step="0.05" value="0.35">
+    </label>
+    <label class="row">Яркость фото <output></output>
+      <input type="range" name="photo" min="0" max="1.5" step="0.05" value="0.7">
+    </label>
+    <label class="row">Свечение <output></output>
+      <input type="range" name="glow" min="0" max="1" step="0.05" value="0.5">
+    </label>
+
+    <label class="row row--line">Цвет знаков
+      <input type="color" name="color" value="#1414ff">
+    </label>
+    <label class="row row--line">Тёмный объект на светлом фоне
+      <input type="checkbox" name="invert">
+    </label>
+    <label class="row">Какие символы
+      <input type="text" name="symbols" maxlength="120" autocomplete="off" spellcheck="false"
+             value="ABCDEFHKLMNPRTUVXYZabcdefhkpqstuxyz0123456789?!:;^~<>|()">
+    </label>
+
+    <div class="panel__buttons">
+      <button class="wide main" type="button" data-record>Записать видео</button>
+      <button type="button" data-restart>Сначала</button>
+      <button type="button" data-pause>Пауза</button>
+      <button class="wide" type="button" data-save>Сохранить кадр PNG</button>
+    </div>
+  </form>
+
+  <!-- Обычные скрипты, без type="module": так страница работает
+       и через Go Live, и двойным щелчком по файлу -->
+  <script src="js/music.js"></script>
+  <script src="js/shaders.js"></script>
+  <script src="js/effect.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
