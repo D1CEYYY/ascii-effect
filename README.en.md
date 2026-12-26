@@ -2,13 +2,15 @@
 
 Turns any picture into a 3D animation made of symbols. It moves to your track and exports a ready video for Reels, TikTok and YouTube.
 
+### [▶ Open in the browser](https://d1ceyyy.github.io/ascii-effect/)
+
 [Версия на русском](README.md)
 
 <p align="center"><img src="docs/preview.webp" width="480" alt="A planet assembles from symbols, explodes and comes back together"></p>
 
 ## Install
 
-There is nothing to install, and it works offline.
+The easiest way is to open [d1ceyyy.github.io/ascii-effect](https://d1ceyyy.github.io/ascii-effect/) in desktop Chrome. To use it offline, download it:
 
 1. Click the green **Code** button at the top of this page, then **Download ZIP**.
 2. **Unzip the archive.** The app will not start from inside the ZIP.
